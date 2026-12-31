@@ -22,8 +22,8 @@ Identifier Identifier::GetIdentifier(uint8_t buffer[4]) {
 }
 
 void Identifier::printAll() const {
-  printf("Prio: %#04" PRIX8 ", Command: %#04" PRIX8 ", Response: %#04" PRIX8 ", Hash: %#06" PRIX16,
-         getPriority(), static_cast<CommandByte_t>(getCommand()), static_cast<uint8_t>(isResponse()), getHash());
+  printf("Prio: %#04" PRIX8 ", Command: %#04" PRIX8 ", Response: %#04" PRIX8 ", Hash: %#06" PRIX16, getPriority(),
+         static_cast<CommandByte_t>(getCommand()), static_cast<uint8_t>(isResponse()), getHash());
 }
 
 } /* namespace RR32Can */
