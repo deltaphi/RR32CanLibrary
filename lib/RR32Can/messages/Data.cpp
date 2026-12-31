@@ -1,12 +1,14 @@
 #include "RR32Can/messages/Data.h"
 
+#include <cinttypes>
+
 #include "RR32Can/StlAdapter.h"
 
 namespace RR32Can {
 
 void Data::printAsHex() const {
   for (uint8_t i = 0; i < this->dlc; ++i) {
-    printf(" %#02x", this->data[i]);
+    printf(" %#02" PRIx8, this->data[i]);
   }
 }
 

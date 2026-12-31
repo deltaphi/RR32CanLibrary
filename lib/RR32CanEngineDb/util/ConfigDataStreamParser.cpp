@@ -6,6 +6,8 @@
 #include <cstdio>
 #endif
 
+#include <cinttypes>
+
 #include <RR32Can_config.h>
 
 namespace RR32Can {
@@ -29,10 +31,8 @@ void ConfigDataStreamParser::addMessage(const Data& data) {
         this->crc_.loadReference(crc);
 
 #if (LOG_CONFIG_DATA_STREAM_LEVEL >= LOG_CONFIG_DATA_STREAM_LEVEL_PACKETS)
-        printf(
-            " Stream length: %i Bytes. CRC requested: %#04x CRC actual: "
-            "%#04x.\n",
-            remainingBytes_, crc_.getReference(), this->crc_.getCrc());
+        printf(" Stream length: %" PRIu32 " Bytes. CRC requested: %#04" PRIx16 " CRC actual: %#04" PRIx16 ".\n",
+               remainingBytes_, crc_.getReference(), this->crc_.getCrc());
 
         if (data.dlc == 7) {
           // Old firmware: compressed data
@@ -94,10 +94,8 @@ void ConfigDataStreamParser::addMessage(const Data& data) {
           } else {
             streamState = StreamState::IDLE;
 #if (LOG_CONFIG_DATA_STREAM_LEVEL >= LOG_CONFIG_DATA_STREAM_LEVEL_EVENTS)
-            printf(
-                "CRC Error - Stream aborted. CRC requested: %#04x, CRC actual: "
-                "%#04x.\n",
-                crc_.getReference(), crc_.getCrc());
+            printf("CRC Error - Stream aborted. CRC requested: %#04" PRIx16 ", CRC actual:  %#04" PRIx16 ".\n",
+                   crc_.getReference(), crc_.getCrc());
 #endif
             if (consumer_ != nullptr) {
               consumer_->setStreamAborted();
@@ -105,7 +103,8 @@ void ConfigDataStreamParser::addMessage(const Data& data) {
           }
         } else {
 #if (LOG_CONFIG_DATA_STREAM_LEVEL >= LOG_CONFIG_DATA_STREAM_LEVEL_PACKETS)
-          printf("Stream continues. Bytes remaining: %i, Current CRC: %#04x\n", remainingBytes_, crc_.getCrc());
+          printf("Stream continues. Bytes remaining: %" PRIu32 ", Current CRC: %#04" PRIx16 "\n", remainingBytes_,
+                 crc_.getCrc());
 #endif
         }
       }
