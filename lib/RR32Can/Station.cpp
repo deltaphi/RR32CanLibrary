@@ -4,6 +4,8 @@
 #include <cstdint>
 #endif
 
+#include <cinttypes>
+
 #include "RR32Can/StlAdapter.h"
 
 #include "RR32Can/Station.h"
@@ -120,7 +122,8 @@ void Station::RequestEngineList(const uint8_t offset, callback::ConfigDataCbk* c
   /* Second packet */
   CanFrame frame2{Identifier{Command::REQUEST_CONFIG_DATA, senderHash_}, {}};
   frame2.data.dlc =
-      snprintf(frame2.data.dataAsString(), Data::kDataBufferLength, "%d %d", offset, kNumEngineNamesDownload);
+      snprintf(frame2.data.dataAsString(), Data::kDataBufferLength, "%" PRIu8 " %" PRIu8, offset,
+               kNumEngineNamesDownload);
   if (frame2.data.dlc <= CanDataMaxLength) {
     // expectedConfigData = ConfigDataStreamType::LOKNAMEN;
     if (callbacks_.configData != nullptr) {
@@ -289,7 +292,7 @@ void Station::SendAccessoryPacket(RR32Can::MachineTurnoutAddress turnoutAddress,
   payload.setPower(power);
 
 #if (LOG_CAN_OUT_MSG == STD_ON)
-  printf("Setting turnout %u to position %s %s\n", payload.getLocid().value() & (~0x3000),
+  printf("Setting turnout %" PRIu32 " to position %s %s\n", payload.getLocid().value() & (~0x3000),
          payload.getDirection() == TurnoutDirection::RED ? "RED " : "GREEN", payload.getPower() ? "(ON) " : "(OFF)");
 #endif
 
@@ -368,7 +371,8 @@ void Station::HandlePacket(const RR32Can::CanFrame& canFrame) {
       break;
 
     default:
-      printf("Unknown or not implemented. Dump: %#02x\n", static_cast<CommandByte_t>(canFrame.id.getCommand()));
+      printf("Unknown or not implemented. Dump: %#02" PRIx8 "\n",
+             static_cast<CommandByte_t>(canFrame.id.getCommand()));
       canFrame.data.printAsHex();
       printf("\n");
       break;

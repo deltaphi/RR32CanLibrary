@@ -2,6 +2,8 @@
 #include <Arduino.h>
 #endif
 
+#include <cinttypes>
+
 #include "RR32Can/StlAdapter.h"
 
 #include <RR32CanEngineDb/LocoListConsumer.h>
@@ -53,7 +55,7 @@ void LocoListConsumer::reset() {
 }
 
 void LocoListConsumer::printAll() const {
-  printf("EngineBrowser: %d total engines.\n", numEnginesKnownByMaster);
+  printf("EngineBrowser: %" PRIu8 " total engines.\n", numEnginesKnownByMaster);
   for (const LocomotiveShortInfo& info : engineInfo) {
     info.print();
   }
