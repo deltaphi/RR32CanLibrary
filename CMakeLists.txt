@@ -5,8 +5,20 @@ set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+include(CheckCXXCompilerFlag)
+
 if (NOT MSVC)
   add_compile_options(-Wall -Wextra -pedantic)
+
+  check_cxx_compiler_flag("-Werror=format" COMPILER_SUPPORTS_WERROR_FORMAT)
+  if (COMPILER_SUPPORTS_WERROR_FORMAT)
+    add_compile_options(-Werror=format)
+  endif()
+
+  check_cxx_compiler_flag("-Werror -Wformat-signedness" COMPILER_SUPPORTS_FORMAT_SIGNEDNESS)
+  if (COMPILER_SUPPORTS_FORMAT_SIGNEDNESS)
+    add_compile_options(-Wformat-signedness)
+  endif()
 endif()
 
 if (WIN32)
