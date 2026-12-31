@@ -1,13 +1,15 @@
 #include "RR32Can/messages/TurnoutPacket.h"
 
+#include <cinttypes>
+
 #include "RR32Can/StlAdapter.h"
 
 namespace RR32Can {
 
 void TurnoutPacket::printAll() const {
   RR32Can::TurnoutDirection position = getDirection();
-  printf("Turnout: %#10x, Human Value: %d, Position: %d ", getLocid().value(), AddressAsHumanValue().value(),
-         TurnoutDirectionToIntegral(position));
+  printf("Turnout: %#10" PRIx32 ", Human Value: %" PRIu32 ", Position: %d ", getLocid().value(),
+         AddressAsHumanValue().value(), TurnoutDirectionToIntegral(position));
 
   switch (position) {
     case TurnoutDirection::RED:

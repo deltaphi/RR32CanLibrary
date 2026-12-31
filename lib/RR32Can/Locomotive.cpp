@@ -4,6 +4,8 @@
 #include <cstdio>
 #endif
 
+#include <cinttypes>
+
 #include <RR32Can/Locomotive.h>
 
 namespace RR32Can {
@@ -19,8 +21,8 @@ void LocomotiveShortInfo::print() const {
 }
 
 void LocomotiveData::print() const {
-  printf("UID: %#10x Addr: %i V: %i Dir: %i, F: %#04x\n", uid_, address_.value(), velocity_,
-         static_cast<uint8_t>(direction_), functionBits_);
+  printf("UID: %#10" PRIx32 " Addr: %" PRIu32 " V: %i Dir: %i, F: %#04" PRIx32 "\n", uid_, address_.value(),
+         velocity_, static_cast<uint8_t>(direction_), functionBits_);
 }
 
 void Locomotive::print() const {
